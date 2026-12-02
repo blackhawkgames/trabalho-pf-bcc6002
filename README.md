@@ -5,8 +5,8 @@ Aplicações desenvolvidas para a disciplina de **Aspectos de Linguagens de Prog
 ## Integrantes
 * Luís Fernando Moreira Beani (a2614944)
 * Pedro Borges (a2614960)
-* Gustavo Meneghelo
-* Luis Felipe Gomes
+* Gustavo Meneghelo (a2625830)
+* Luis Felipe Gomes (a2607751)
 
 ## Linguagem e Ferramentas Utilizadas
 * **Biblioteca externa:** `nltk` (utilizada na Parte 1).
