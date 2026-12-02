@@ -4,9 +4,9 @@ Aplicações desenvolvidas para a disciplina de **Aspectos de Linguagens de Prog
 
 ## Integrantes
 * Luís Fernando Moreira Beani (a2614944)
-* [Nome Completo 2]
-* [Nome Completo 3]
-* [Nome Completo 4]
+* Pedro Borges (a2614960)
+* Gustavo Meneghelo
+* Luis Felipe Gomes
 
 ## Linguagem e Ferramentas Utilizadas
 * **Biblioteca externa:** `nltk` (utilizada na Parte 1).
@@ -19,7 +19,9 @@ Aplicações desenvolvidas para a disciplina de **Aspectos de Linguagens de Prog
    python -c "import nltk; nltk.download('stopwords')"
 
 2. Execução da Parte 1:
+   ```bash
    python parte1_analisador/analisador_texto.py
 
-3. Execução da Parte 2:
+4. Execução da Parte 2:
+   ```bash
    python parte2_jogo_da_vida/jogo_da_vida.py
