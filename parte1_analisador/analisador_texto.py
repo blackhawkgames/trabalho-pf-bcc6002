@@ -1,8 +1,3 @@
-"""
-Parte 1 - Analisador de Textos e Frequência de Palavras.
-
-Os trechos marcados com [PF: ...] demonstram conceitos de programação funcional.
-"""
 import re
 import unicodedata
 from functools import reduce
@@ -11,7 +6,7 @@ from pathlib import Path
 try:
     from nltk.corpus import stopwords
 
-    # [PF: Imutabilidade] frozenset não pode ser alterado depois de criado.
+    # Imutabilidade - frozenset não pode ser alterado depois de criado.
     STOPWORDS = frozenset(stopwords.words("portuguese"))
 except ImportError:
     raise SystemExit("O NLTK não está instalado. Execute: pip install nltk")
@@ -22,24 +17,24 @@ except LookupError:
     )
 
 
-# Processamento do texto (funções puras: não leem teclado nem imprimem nada)
+# Processamento do texto
 
 def normalizar_texto(texto):
-    """[PF: Função pura] Devolve o texto em minúsculas, com acentos padronizados."""
+    """Devolve o texto em minúsculas, com acentos padronizados."""
     return unicodedata.normalize("NFC", texto).lower()
 
 
 def tokenizar(texto):
     """
-    [PF: Função pura] Separa o texto em palavras.
-    Ignora pontuação, números e espaços; mantém palavras com hífen inteiras.
+    Função pura - Separa o texto em palavras.
+    Ignora pontuação, números e espaços/mantém palavras com hífen inteiras.
     """
     return re.findall(r"[^\W\d_]+(?:-[^\W\d_]+)*", texto)
 
 
 def compor(*funcoes):
     """
-    [PF: Função de ordem superior] Recebe funções e devolve uma nova função.
+    Recebe funções e devolve uma nova função.
     compor(f, g)(x) é o mesmo que f(g(x)): a última da lista é aplicada primeiro.
     """
     def funcao_composta(valor):
@@ -50,12 +45,12 @@ def compor(*funcoes):
     return funcao_composta
 
 
-# [PF: Composição de funções] Primeiro normaliza, depois separa em palavras.
+# Primeiro normaliza, depois separa em palavras.
 preparar_palavras = compor(tokenizar, normalizar_texto)
 
 
 def aplicar_stopwords(palavras, remover):
-    """[PF: Filter + Lambda] Devolve uma nova lista, sem alterar a original."""
+    """Devolve uma nova lista, sem alterar a original."""
     if remover:
         return list(filter(lambda palavra: palavra not in STOPWORDS, palavras))
     return list(palavras)
@@ -63,8 +58,8 @@ def aplicar_stopwords(palavras, remover):
 
 def contar_frequencias(palavras):
     """
-    [PF: Função pura] Conta as ocorrências de cada palavra.
-    O dicionário é alterado apenas aqui dentro; a entrada não é modificada.
+    Conta as ocorrências de cada palavra.
+    O dicionário é alterado apenas aqui dentro e a entrada não é modificada.
     """
     frequencias = {}
     for palavra in palavras:
@@ -73,12 +68,12 @@ def contar_frequencias(palavras):
 
 
 def calcular_total(frequencias):
-    """[PF: Reduce + Lambda] Soma todas as frequências em um único número."""
+    """Soma todas as frequências em um único número."""
     return reduce(lambda total, item: total + item[1], frequencias.items(), 0)
 
 
 def sem_acento(palavra):
-    """[PF: Função pura] Remove acentos, usado somente para ordenar."""
+    """Remove acentos, usado somente para ordenar."""
     return "".join(
         c for c in unicodedata.normalize("NFD", palavra)
         if not unicodedata.combining(c)
@@ -94,14 +89,14 @@ CRITERIOS = {
 
 def ordenar_resultados(frequencias, chave):
     """
-    [PF: Função de ordem superior] Recebe a função que define a ordenação.
+    Recebe a função que define a ordenação.
     Devolve uma nova lista de pares (palavra, frequência).
     """
     return sorted(frequencias.items(), key=chave)
 
 
 def calcular_frequencias_relativas(resultados, total):
-    """[PF: Map + Lambda] Acrescenta o percentual a cada par, mantendo a ordem."""
+    """Acrescenta o percentual a cada par, mantendo a ordem."""
     if total == 0:
         return []
     return list(map(
@@ -110,9 +105,7 @@ def calcular_frequencias_relativas(resultados, total):
     ))
 
 
-# ---------------------------------------------------------------------------
 # Entrada e saída (efeitos colaterais ficam separados do processamento)
-# ---------------------------------------------------------------------------
 
 def ler_texto_digitado():
     """Permite digitar várias linhas; FIM sozinho em uma linha encerra."""

@@ -1,20 +1,15 @@
-"""
-Parte 2 - Jogo da Vida de Conway (Game of Life).
-
-Os trechos marcados com [PF: ...] demonstram conceitos de programação funcional.
-"""
 import os
 import random
 import time
 
-# [PF: Imutabilidade] Deslocamentos dos 8 vizinhos armazenados em tupla imutável.
+# Deslocamentos dos 8 vizinhos armazenados em tupla imutável.
 DESLOCAMENTOS_VIZINHOS = (
     (-1, -1), (-1, 0), (-1, 1),
     (0, -1),           (0, 1),
     (1, -1),  (1, 0),  (1, 1),
 )
 
-# [PF: Imutabilidade] Padrões clássicos definidos como coordenadas imutáveis (linha, coluna).
+# Padrões clássicos definidos como coordenadas imutáveis (linha, coluna).
 PADROES = {
     "blinker": ((1, 2), (2, 2), (3, 2)),
     "glider": ((0, 1), (1, 2), (2, 0), (2, 1), (2, 2)),
@@ -23,13 +18,10 @@ PADROES = {
 }
 
 
-# ---------------------------------------------------------------------------
-# Núcleo do Jogo da Vida (funções puras e estruturas imutáveis)
-# ---------------------------------------------------------------------------
+# O principal do Jogo da Vida
 
 def criar_grade(linhas, colunas, celulas_vivas):
     """
-    [PF: Função pura + Imutabilidade + Comprehension]
     Cria uma grade bidimensional imutável (tupla de tuplas de bool).
     """
     conjunto_vivas = frozenset(celulas_vivas)
@@ -41,7 +33,6 @@ def criar_grade(linhas, colunas, celulas_vivas):
 
 def contar_vizinhas_vivas(grade, linha, coluna):
     """
-    [PF: Função pura + Filter + Lambda]
     Conta quantas das 8 posições vizinhas estão dentro da grade e vivas.
     """
     linhas = len(grade)
@@ -56,7 +47,6 @@ def contar_vizinhas_vivas(grade, linha, coluna):
 
 def proximo_estado_celula(viva, vizinhas_vivas):
     """
-    [PF: Função pura]
     Aplica as quatro regras clássicas de Conway:
     - Viva com 2 ou 3 vizinhas -> sobrevive
     - Morta com exatamente 3 vizinhas -> nasce
@@ -69,7 +59,6 @@ def proximo_estado_celula(viva, vizinhas_vivas):
 
 def proxima_geracao(grade):
     """
-    [PF: Função pura + Imutabilidade]
     Calcula uma nova grade baseada exclusivamente no estado da grade anterior.
     """
     return tuple(
@@ -86,9 +75,7 @@ def proxima_geracao(grade):
 
 def geracoes_infinitas(grade_inicial):
     """
-    [PF: Avaliação preguiçosa (Lazy Evaluation)]
-    Gera as próximas gerações sob demanda usando um generator (yield),
-    sem calcular nem armazenar todas as gerações antecipadamente na memória.
+    Gera as próximas gerações sob demanda usando um generator, sem calcular nem armazenar todas as gerações antecipadamente na memória.
     """
     grade_atual = grade_inicial
     numero = 0
@@ -100,7 +87,6 @@ def geracoes_infinitas(grade_inicial):
 
 def avancar_geracoes(grade, passos):
     """
-    [PF: Recursão]
     Avança exatamente 'passos' gerações de forma recursiva.
     """
     if passos <= 0:
@@ -109,13 +95,12 @@ def avancar_geracoes(grade, passos):
 
 
 def contar_celulas_vivas(grade):
-    """[PF: Função pura + Map] Conta o total de células vivas na grade."""
+    """Conta o total de células vivas na grade."""
     return sum(map(sum, grade))
 
 
 def formatar_grade(grade):
     """
-    [PF: Função pura + Map + Lambda]
     Converte a grade booleana em representação textual ('O' viva, '.' morta).
     """
     return "\n".join(
@@ -126,9 +111,7 @@ def formatar_grade(grade):
     )
 
 
-# ---------------------------------------------------------------------------
-# Entrada e saída (efeitos colaterais separados do núcleo puro)
-# ---------------------------------------------------------------------------
+# Entrada e saída - separados do núcleo
 
 def limpar_tela():
     os.system("cls" if os.name == "nt" else "clear")
